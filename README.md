@@ -1,18 +1,29 @@
 # FCPSAttendance
 
-An attendance tracking project for FCPS.
+A website for the FCPS attendance office that makes late check-ins faster. A student taps their NFC card, answers two quick multiple-choice questions and heads to class, without waiting in line for a paper slip.
 
-## About
+## How It Works
 
-_Describe what this project does and who it's for._
+1. **Scan.** The student taps their NFC card on the reader.
+2. **Reason for being late.** They pick a reason from a multiple-choice list, such as a doctor's appointment, a late bus or other.
+3. **Where they're going.** They choose the teacher whose class they're heading to.
+4. **Done.** The check-in is saved for the attendance office.
+
+## Why
+
+Checking in late usually means waiting at the front desk while staff fill out slips by hand. This project aims to:
+
+- Cut down the morning line at the attendance office
+- Reduce paperwork for attendance staff
+- Keep late arrivals and their reasons in one place
+
+## Status
+
+Early development.
 
 ## Getting Started
 
-_Add setup and installation instructions here once the code is in place._
-
-## Usage
-
-_Explain how to run the project and take attendance._
+_Setup instructions coming soon._
 
 ## Contributing
 
