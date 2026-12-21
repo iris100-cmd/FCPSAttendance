@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <title>Scan Student ID</title>
+</head>
+
+<body>
+
+  <h1>Scan Your Card</h1>
+
+  <p>Please place your student ID card on the NFC reader.</p>
+
+  <div id="scanStatus">
+    Waiting for card...
+  </div>
+
+  <button onclick="simulateScan()">
+    Test Scan
+  </button>
+
+  <script>
+    function simulateScan() {
+
+      const studentID = "2026001";
+
+      sessionStorage.setItem("studentID", studentID);
+
+      document.getElementById("scanStatus").innerText =
+        "Card detected!";
+
+      setTimeout(function() {
+        window.top.location.href =
+          "<?= ScriptApp.getService().getUrl() ?>?page=teacher";
+      }, 1000);
+
+    }
+  </script>
+
+</body>
+</html>
