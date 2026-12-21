@@ -1,21 +1,24 @@
+
 <!DOCTYPE html>
 <html>
-  <head>
-    <title>Student Attendance</title>
-  </head>
+<head>
+  <base target="_top">
+  <title>Student Attendance</title>
+</head>
 
-  <body>
-    <h1>Student Attendance</h1>
-    <p>Welcome! Please check in if you have arrived late to school.</p>
-    <button onclick="goToScan()">
-      Check In
-    </button>
+<body>
 
-    <script>
-      funtion goToScan() {
-        window.location.href = "?page=scan";
-      }
-    </script>
-  
-  </body>
+  <h1>Student Attendance</h1>
+
+  <p>Welcome! Please check in if you have arrived late to school.</p>
+
+  <h2>Ready to Check In?</h2>
+
+  <p>Have your student ID card ready.</p>
+
+  <a href="<?= ScriptApp.getService().getUrl() ?>?page=scan">
+    <button type="button">Check In</button>
+  </a>
+
+</body>
 </html>
