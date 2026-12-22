@@ -63,6 +63,10 @@
     <span id="reason"></span>
   </p>
 
+  <p id="otherReasonRow" hidden>Explanation:
+    <span id="otherReason"></span>
+  </p>
+
   <button onclick="finish('Excused')">
     Excused
   </button>
@@ -82,11 +86,20 @@
     document.getElementById("reason").innerText =
       sessionStorage.getItem("reason");
 
+    const otherReason = sessionStorage.getItem("otherReason");
+
+    if (otherReason) {
+      document.getElementById("otherReason").innerText = otherReason;
+      document.getElementById("otherReasonRow").hidden = false;
+    }
+
     function finish(status) {
 
       sessionStorage.setItem("status", status);
 
-      window.location.href = "?page=complete";
+      // complete.html saves the check-in to the spreadsheet
+      window.top.location.href =
+        "<?= ScriptApp.getService().getUrl() ?>?page=complete";
 
     }
 
