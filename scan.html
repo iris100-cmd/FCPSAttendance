@@ -1,8 +1,51 @@
+
 <!DOCTYPE html>
 <html>
 <head>
   <base target="_top">
   <title>Scan Student ID</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      max-width: 600px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 12px 24px;
+      margin-top: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      transition: background-color 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #1558b0;
+    }
+
+    button:focus-visible {
+      outline: 2px solid #1a73e8;
+      outline-offset: 3px;
+    }
+
+    #scanStatus {
+      margin-top: 20px;
+      padding: 12px;
+      background-color: #f1f3f4;
+      border-radius: 5px;
+      font-size: 15px;
+      color: #444;
+    }
+  </style>
 </head>
 
 <body>
