@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <title>Select Teacher</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      max-width: 600px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      margin-bottom: 15px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background-color: #1558b0;
+    }
+
+    #message {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .autocomplete {
+  position: relative;
+  width: 100%;
+}
+
+#suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #ccc;
+  max-height: 220px;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.suggestion {
+  padding: 12px;
+  cursor: pointer;
+}
+
+.suggestion:hover,
+.suggestion.active {
+  background-color: #e8f0fe;
+}
+  </style>
+</head>
+
+<body>
+
+  <h1>Which class are you going to?</h1>
+
+  <p>Please search for and select your teacher.</p>
+  
+  <!-- Teacher autocomplete search -->
+  <div class="autocomplete">
+  <input
+    type="text"
+    id="teacherSearch"
+    placeholder="Search for a teacher..."
+    autocomplete="off"
+    oninput="showSuggestions()"
+    onkeydown="handleKeydown(event)"
+  >
+
+  <div id="suggestions"></div>
+</div>
+
+  <p id="message">Showing all teachers.</p>
+
+  <button type="button" onclick="nextPage()">Next</button>
+
+<script>
+  // Teacher names
+  const teachers = [
+    "Anders, Cole",
+    "Augustine, Diane",
+    "Auzenne, Jennifer",
+    "Avila, Cristina",
+    "Ayoub, Nancy",
+    "Ayubi, Zarima",
+    "Bagnoche, Kate",
+    "Baldesare, Jennifer",
+    "Banker, Christina",
+    "Barnett, Michael",
+    "Barycki, Scott",
+    "Bazaz, John",
+    "Benningfield, Bryan",
+    "Betancourt, Christian",
+    "Bharucha, Jenica",
+    "Biernesser, Wayne",
+    "Bigles, Jessica",
+    "Blake, Rebecca",
+    "Bonafide, Jennifer",
+    "Bongiovi, Michiko",
+    "Boyce, Britton",
+    "Broad, Susan",
+    "Brown, Christopher(security)",
+    "Brown, Margaret(admin)",
+    "Brown, Heather(history)",
+    "Burcik, Matthew",
+    "Burke, Karen",
+    "Byler, John",
+    "Byrum, Brandi",
+    "Campbell, Carlyle",
+    "Carlock, Matthew",
+    "Castro, Erika",
+    "Chern, Ronni",
+    "Clark, Philip",
+    "Cohen, Allison",
+    "Conway, Noreen",
+    "Copley, Kara",
+    "Cosgrove, Riley",
+    "Crowder, Scott",
+    "Cuc, Florin",
+    "Davies, Ethan",
+    "Dean, Tyler",
+    "DiBacco, Cory",
+    "Dodd, Pamela Ann",
+    "Donlon, Ian",
+    "Douglas, Pamela",
+    "Durand, Brooks",
+    "Eagle, Christina",
+    "Earley, Joseph",
+    "Eaton, Sandon",
+    "Eltingari, Muna",
+    "Farnsworth, William",
+    "Feng, Jing",
+    "Finelsen, Russell",
+    "Fleury, Catherine",
+    "Foley, Robert",
+    "Gantner, Leigh",
+    "Giddens, Matthew",
+    "Giller-Wilde, Anne",
+    "Gilman, Jeromy",
+    "Glaser, Diana",
+    "Grant, Tracy",
+    "Green, Aaron",
+    "Gundersen, Jan",
+    "He, Xiaomei",
+    "Henryson, Stefan",
+    "Herzig, Micah",
+    "Holmes, Lea(spanish)",
+    "Holmes, Cameron(band)",
+    "Holtzapple, Logan",
+    "Hoy, Glenn",
+    "Hughes, William",
+    "Hussain, Ellen",
+    "Iacoletti, Rachel",
+    "Jack, Emma",
+    "Jackson, Ryan",
+    "Jameyson, Megan",
+    "Jevne, Daniel",
+    "Johns, Tanda",
+    "Johnson, Michael",
+    "Joseph, Andrew",
+    "Juncker, James",
+    "Keke Walters, Sennur",
+    "Khan, Simran",
+    "Kidwell, Antoinette",
+    "Killian, Janice",
+    "Kim, Hae(mdt)",
+    "Kim, Grace(math)",
+    "Kim, Olivia(PE)",
+    "Kin, Joseph",
+    "Kirwan, Aine",
+    "Kizelewicz, Christina",
+    "Kreshover, Vanessa",
+    "Krivak, George",
+    "Krouse, Tyler",
+    "Kuhn, David",
+    "Lamb, Brian",
+    "Lehman, Matthew",
+    "London, Marisa",
+    "Luu, Christopher",
+    "Maddox-Byrd, Jennifer",
+    "Malone, Natalie",
+    "Mantel, Alexander",
+    "Marshall, Kelly",
+    "McCoommas, Christine",
+    "McCormick, Nathan",
+    "McMichael, Derrick",
+    "McNicoll, Mary",
+    "Millman, Mary",
+    "Mitro, Christina",
+    "Molina, Mayra",
+    "Momon, Kenyatta",
+    "Moravchik, Bruce",
+    "Morrison, Kashima",
+    "Mountassir, Lamia",
+    "Mulligan, Kelly",
+    "Munday, Kristin",
+    "Mye, Jeff",
+    "Namian, Michael",
+    "Nersesian, Nazelie",
+    "Nobles, Lisa",
+    "Noto, Geoffrey",
+    "Ornasir, Jehan",
+    "Ortiz, Kathleen",
+    "Paine, David",
+    "Park, Catherine(math)",
+    "Park, Juhee",
+    "Park, Andrew",
+    "Parrott, James",
+    "Peterson, Braden",
+    "Piotrowski, Michael",
+    "Player, Caroline",
+    "Poythress, Tricia",
+    "Price, Kenneth",
+    "Quinby, Audrey Anne",
+    "Rad, Hannah",
+    "Ready, Timothy",
+    "Robb, Jennifer",
+    "Robertson, Jim",
+    "Rodrigues, Cameron",
+    "Rodriguez, Ana",
+    "Sawtari, Adam",
+    "Scronce, Andrew",
+    "Sekhon, Sonia",
+    "Silien, Rachel",
+    "Simonds, Cheyenne",
+    "Smith, Kai",
+    "Smith, Brandon",
+    "Spero, Seth",
+    "Spiliotopoulos, Lauren",
+    "Sta Cruz, Jenna",
+    "Steiner, Emily",
+    "Stocks, Jennifer",
+    "Stroud, Lawrence",
+    "Sullivan, Gregory",
+    "Sustachek, William",
+    "Sykes, James",
+    "Taha, Lubna",
+    "Talian, Jill",
+    "Talmadge, Christine",
+    "Tansill, Elizabeth",
+    "Taweel, Lisa",
+    "Taylor, Michelle",
+    "Terry, Shelley",
+    "Thomas, James",
+    "Thomas, Joseph(theatre)",
+    "Tomlin, Abigail",
+    "Torres, Kenny",
+    "Troen, Scott",
+    "Walsh, Alexa(history)",
+    "Walsh, Ashley(latin)",
+    "Werpney, Mark",
+    "Whitehead, Richard",
+    "Whitehill, Iris",
+    "Wingo, Margaret",
+    "Wittrock, Mary",
+    "Worthington, Vincent",
+    "Wright, Alexander",
+    "Zadeh, Ahmad"
+  ];
+
+  let selectedTeacher = "";
+  let activeIndex = -1;
+
+  function showSuggestions() {
+    const input = document.getElementById("teacherSearch");
+    const suggestions = document.getElementById("suggestions");
+    const search = input.value.trim().toLowerCase();
+
+    selectedTeacher = "";
+    activeIndex = -1;
+    suggestions.innerHTML = "";
+
+    if (!search) return;
+
+    const matches = teachers.filter(name =>
+      name.toLowerCase().includes(search)
+    );
+
+    matches.forEach(name => {
+      const item = document.createElement("div");
+      item.className = "suggestion";
+      item.textContent = name;
+
+      item.onclick = () => selectTeacher(name);
+
+      suggestions.appendChild(item);
+    });
+  }
+
+  function selectTeacher(name) {
+    document.getElementById("teacherSearch").value = name;
+    document.getElementById("suggestions").innerHTML = "";
+    document.getElementById("message").textContent =
+      "Selected: " + name;
+
+    selectedTeacher = name;
+  }
+
+  function handleKeydown(event) {
+    const items = document.querySelectorAll(".suggestion");
+
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      if (!items.length) return;
+
+      activeIndex = (activeIndex + 1) % items.length;
+      updateActive(items);
+    }
+
+    else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      if (!items.length) return;
+
+      activeIndex = (activeIndex - 1 + items.length) % items.length;
+      updateActive(items);
+    }
+
+    else if (event.key === "Enter") {
+      if (activeIndex >= 0 && items[activeIndex]) {
+        event.preventDefault();
+        selectTeacher(items[activeIndex].textContent);
+      }
+    }
+
+    else if (event.key === "Escape") {
+      document.getElementById("suggestions").innerHTML = "";
+    }
+  }
+
+  function updateActive(items) {
+    items.forEach((item, index) => {
+      item.classList.toggle("active", index === activeIndex);
+    });
+  }
+
+  function nextPage() {
+    if (!selectedTeacher) {
+      alert("Please select a teacher from the suggestions.");
+      return;
+    }
+
+    sessionStorage.setItem("teacher", selectedTeacher);
+
+    window.top.location.href =
+      "<?= ScriptApp.getService().getUrl() ?>?page=reason";
+  }
+</script>
+
+</body>
+</html>
