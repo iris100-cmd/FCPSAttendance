@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <title>Late Reason</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      max-width: 600px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 20px;
+    }
+
+    .reason-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+
+    .reason-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    .reason-option:hover {
+      background-color: #e8f0fe;
+    }
+
+    .reason-option input {
+      width: auto;
+      margin: 0;
+      accent-color: #1a73e8;
+    }
+
+    #otherReasonBox {
+      display: none;
+      margin-top: 15px;
+      margin-bottom: 15px;
+    }
+
+    #otherReason {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background-color: #1558b0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Why are you late?</h1>
+  <p>Please select your reason for arriving late.</p>
+
+  <div class="reason-options">
+
+    <label class="reason-option">
+      <input
+        type="radio"
+        name="reason"
+        value="Appointment"
+        onchange="checkReason()">
+      <span>Appointment</span>
+    </label>
+
+    <label class="reason-option">
+      <input
+        type="radio"
+        name="reason"
+        value="Traffic"
+        onchange="checkReason()">
+      <span>Traffic</span>
+    </label>
+
+    <label class="reason-option">
+      <input
+        type="radio"
+        name="reason"
+        value="Overslept"
+        onchange="checkReason()">
+      <span>Overslept</span>
+    </label>
+
+    <label class="reason-option">
+      <input
+        type="radio"
+        name="reason"
+        value="Other"
+        onchange="checkReason()">
+      <span>Other</span>
+    </label>
+
+  </div>
+
+  <div id="otherReasonBox">
+    <label for="otherReason">
+      Please explain your reason:
+    </label>
+
+    <textarea
+      id="otherReason"
+      placeholder="Enter your reason here..."
+      rows="4">
+    </textarea>
+  </div>
+
+  <button type="button" onclick="nextPage()">Next</button>
+
+  <script>
+
+    function checkReason() {
+      const selectedReason = document.querySelector(
+        'input[name="reason"]:checked'
+      );
+
+      const otherBox = document.getElementById("otherReasonBox");
+
+      if (selectedReason && selectedReason.value === "Other") {
+        otherBox.style.display = "block";
+      } else {
+        otherBox.style.display = "none";
+        document.getElementById("otherReason").value = "";
+      }
+    }
+
+    function nextPage() {
+      const selectedReason = document.querySelector(
+        'input[name="reason"]:checked'
+      );
+
+      const otherReason = document.getElementById("otherReason").value.trim();
+
+      if (!selectedReason) {
+        alert("Please select a reason.");
+        return;
+      }
+
+      if (selectedReason.value === "Other" && !otherReason) {
+        alert("Please explain your reason.");
+        return;
+      }
+
+      // Save the selected reason
+      sessionStorage.setItem("reason", selectedReason.value);
+
+      // Save the explanation
+      sessionStorage.setItem("otherReason", otherReason);
+
+      // Go to the admin page
+      window.top.location.href =
+        "<?= ScriptApp.getService().getUrl() ?>?page=admin";
+    }
+
+  </script>
+
+</body>
+</html>
